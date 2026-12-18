@@ -1,0 +1,1 @@
+## The main purpose of this project is to continuosly study the course of AI Architect Solution and solve all labs and exercises provided in the course. The project will also serve as a reference for future AI Architect Solution projects and implementations.
