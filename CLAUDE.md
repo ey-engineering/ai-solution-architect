@@ -1,0 +1,36 @@
+# AI Solutions Architect course
+
+Umbrella repository for Evgeny's AI Solutions Architect course: lesson analysis, research, labs and, at the end, a final project.
+Anything we agree on about how we work goes into this file and is committed to git.
+
+## Layout
+
+This repository is the `projects` folder inside the course folder:
+
+```
+solution-architects/       course folder, not in git
+├── *.pdf                  syllabus and glossary
+├── lesson-<number>/       material provided for each lesson
+└── projects/              this repository
+    └── lesson-<number>-lab/   everything for that lesson's lab
+```
+
+## Working on a lesson
+
+- Evgeny names the lesson number at the start of a conversation. If it is missing and the work depends on it, ask.
+- Read the material in `../lesson-<number>/` first. If it is empty or not reachable, ask for the material.
+- Put all lab work in `lesson-<number>-lab/`, with no zero padding (`lesson-1-lab`, `lesson-12-lab`). Create the folder if it does not exist.
+- Keep each lab self-contained, with a short `README.md` covering the task, how to run it and what was learned.
+- Research when the material is not enough or may be out of date, and cite sources.
+
+## Git and GitHub
+
+- Remote: `git@github.com:ey-engineering/ai-solution-architect.git`, default branch `main`, account `ey-engineering`.
+- Commit with the GitHub noreply address set in this repository's local git config.
+- The SSH key stays locked: do not add it to the ssh agent or keychain. For each git command that contacts GitHub (`push`, `pull`, `fetch`), Claude prepares everything and gives Evgeny the exact command. Evgeny runs it in the macOS Terminal and types the passphrase at the SSH prompt, then Claude verifies the result. Never ask for the passphrase in chat, and never store or log it. Local git commands do not need it.
+- Never force-push or overwrite history without Evgeny's approval.
+- The repository is public. Never commit secrets, API keys, `.env` files or personal data, and do not copy in the course's own PDFs or booklets.
+
+## Final project
+
+Evgeny already has an idea. It will be defined later; do not start on it until asked.
