@@ -34,9 +34,9 @@ There is no repository-wide build, lint or test setup. Each lab chooses its own 
 Workflow for every piece of work:
 
 1. Sync local `main` with GitHub, then create a new branch from it.
-2. Commit the changes on that branch.
-3. Evgeny reviews the changes, then pushes the branch.
-4. Open a pull request into `main`. Evgeny approves and merges it.
+2. Make the changes and leave them uncommitted. Show Evgeny what changed and wait for the review.
+3. Commit only after Evgeny approves. Then Evgeny pushes the branch.
+4. Claude opens a pull request into `main` with `gh`. Evgeny reviews and merges it on GitHub; Claude never merges.
 5. Sync local `main` again.
 6. Keep using the same branch until the whole task is done, even if that takes several pull requests. After each merge, bring the updated `main` into the branch before continuing.
 7. Delete the branch, locally and on GitHub, only when Evgeny confirms the task is finished.
@@ -46,6 +46,14 @@ Branch names:
 - Never create a branch under `claude/`. Use `<type>/<short-description>`, where the type says what the work is: `task/`, `feature/`, `bugfix/` and so on. Example: `feature/lesson-1-lab`.
 - If you are not sure what to name a branch, ask the project owner (Evgeny).
 - The Claude app may start a worktree session on an automatically named `claude/` branch. Agree a name with Evgeny and rename the branch before the first commit.
+
+## Project commands
+
+Stored in `.claude/skills/`, so every session has them:
+
+- `/start-lesson <number>`: read the lesson material, create the branch and set up the lab folder.
+- `/open-pr`: check the pushed changes and open the pull request.
+- `/finish-task`: verify the merge and sync, then clean up the branch.
 
 ## Working on a lesson
 
@@ -61,6 +69,7 @@ Branch names:
 - Commit with the GitHub noreply address set in this repository's local git config.
 - The SSH key stays locked: do not add it to the ssh agent or keychain. For each git command that contacts GitHub (`push`, `pull`, `fetch`), Claude prepares everything and gives Evgeny the exact command. Evgeny runs it in the macOS Terminal and types the passphrase at the SSH prompt, then Claude verifies the result. Never ask for the passphrase in chat, and never store or log it. Local git commands do not need it.
 - Push or sync a branch only after Evgeny has reviewed the changes and agreed. Claude shows what will be pushed and asks; Evgeny runs the push or sync, as described above.
+- `gh` is signed in with a fine-grained token limited to this repository: pull requests read and write, code read-only. A 403 on merge or push is intended, so do not work around it. If the token expires, Evgeny creates a new one and signs in again; never ask for it in chat.
 - Never force-push or overwrite history without Evgeny's approval.
 - The repository is public. Never commit secrets, API keys, `.env` files or personal data, and do not copy in the course's own PDFs or booklets.
 
