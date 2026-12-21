@@ -37,7 +37,9 @@ Workflow for every piece of work:
 2. Commit the changes on that branch.
 3. Evgeny reviews the changes, then pushes the branch.
 4. Open a pull request into `main`. Evgeny approves and merges it.
-5. Sync local `main` again and delete the merged branch, locally and on GitHub.
+5. Sync local `main` again.
+6. Keep using the same branch until the whole task is done, even if that takes several pull requests. After each merge, bring the updated `main` into the branch before continuing.
+7. Delete the branch, locally and on GitHub, only when Evgeny confirms the task is finished.
 
 Branch names:
 
