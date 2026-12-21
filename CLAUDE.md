@@ -31,6 +31,12 @@ There is no repository-wide build, lint or test setup. Each lab chooses its own 
 - Use one Claude session per lesson. Anything a later session needs goes into this file or the lab's `README.md`, not only in the chat.
 - Work directly on `main` in the `projects` folder by default. Use a worktree only when two sessions need to edit at the same time, and merge it into `main` when the work is done.
 
+Branch names:
+
+- Never create a branch under `claude/`. Use `<type>/<short-description>`, where the type says what the work is: `task/`, `feature/`, `bugfix/` and so on. Example: `feature/lesson-1-lab`.
+- If you are not sure what to name a branch, ask the project owner (Evgeny).
+- The Claude app may start a worktree session on an automatically named `claude/` branch. Agree a name with Evgeny and rename the branch before the first commit.
+
 ## Working on a lesson
 
 - Evgeny names the lesson number at the start of a conversation. If it is missing and the work depends on it, ask.
@@ -44,6 +50,7 @@ There is no repository-wide build, lint or test setup. Each lab chooses its own 
 - Remote: `git@github.com:ey-engineering/ai-solution-architect.git`, default branch `main`, account `ey-engineering`.
 - Commit with the GitHub noreply address set in this repository's local git config.
 - The SSH key stays locked: do not add it to the ssh agent or keychain. For each git command that contacts GitHub (`push`, `pull`, `fetch`), Claude prepares everything and gives Evgeny the exact command. Evgeny runs it in the macOS Terminal and types the passphrase at the SSH prompt, then Claude verifies the result. Never ask for the passphrase in chat, and never store or log it. Local git commands do not need it.
+- Push or sync a branch only after Evgeny has reviewed the changes and agreed. Claude shows what will be pushed and asks; Evgeny runs the push or sync, as described above.
 - Never force-push or overwrite history without Evgeny's approval.
 - The repository is public. Never commit secrets, API keys, `.env` files or personal data, and do not copy in the course's own PDFs or booklets.
 
