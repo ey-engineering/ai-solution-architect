@@ -27,9 +27,17 @@ There is no repository-wide build, lint or test setup. Each lab chooses its own 
 
 ## Sessions and branches
 
-- `main` in the `projects` folder is the single source of truth.
+- `main` is the single source of truth. Never commit to it directly; every change goes through a branch and a pull request.
 - Use one Claude session per lesson. Anything a later session needs goes into this file or the lab's `README.md`, not only in the chat.
-- Work directly on `main` in the `projects` folder by default. Use a worktree only when two sessions need to edit at the same time, and merge it into `main` when the work is done.
+- Work in the `projects` folder by default. Use a worktree only when two sessions need to edit at the same time.
+
+Workflow for every piece of work:
+
+1. Sync local `main` with GitHub, then create a new branch from it.
+2. Commit the changes on that branch.
+3. Evgeny reviews the changes, then pushes the branch.
+4. Open a pull request into `main`. Evgeny approves and merges it.
+5. Sync local `main` again and delete the merged branch, locally and on GitHub.
 
 Branch names:
 
