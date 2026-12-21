@@ -1,6 +1,10 @@
-# AI Solutions Architect course
+# CLAUDE.md
 
-Umbrella repository for Evgeny's AI Solutions Architect course: lesson analysis, research, labs and, at the end, a final project.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Purpose
+
+Umbrella repository for Evgeny's AI Solutions Architect course: lesson analysis, research, labs and, at the end, a final project. It also serves as a reference for future AI solution architecture work.
 Anything we agree on about how we work goes into this file and is committed to git.
 
 ## Layout
@@ -14,6 +18,18 @@ solution-architects/       course folder, not in git
 └── projects/              this repository
     └── lesson-<number>-lab/   everything for that lesson's lab
 ```
+
+In a git worktree (`projects/.claude/worktrees/<name>/`), `../lesson-<number>/` does not resolve. Look in the parent folder of the main checkout instead; the first entry of `git worktree list` is the main checkout.
+
+## Commands
+
+There is no repository-wide build, lint or test setup. Each lab chooses its own tools, and its `README.md` holds the commands to run it, including how to run a single test if it has tests. Run them from that lab's folder.
+
+## Sessions and branches
+
+- `main` in the `projects` folder is the single source of truth.
+- Use one Claude session per lesson. Anything a later session needs goes into this file or the lab's `README.md`, not only in the chat.
+- Work directly on `main` in the `projects` folder by default. Use a worktree only when two sessions need to edit at the same time, and merge it into `main` when the work is done.
 
 ## Working on a lesson
 
