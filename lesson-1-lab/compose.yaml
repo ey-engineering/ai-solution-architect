@@ -1,0 +1,32 @@
+name: lesson-1-lab
+
+services:
+  # Runs the whole pipeline once and writes its files to ./output.
+  pipeline:
+    build:
+      context: .
+      target: runtime
+    image: lesson-1-lab:runtime
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./output:/app/output
+
+  # Serves ./output, including the dashboard, at http://localhost:${DASHBOARD_PORT:-8000}.
+  dashboard:
+    image: lesson-1-lab:runtime
+    entrypoint: ["python", "-m", "http.server", "8000", "--directory", "/srv"]
+    command: []
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    ports:
+      - "${DASHBOARD_PORT:-8000}:8000"
+    volumes:
+      - ./output:/srv:ro
+    restart: unless-stopped
+
+  # Runs tests and lint checks.
+  dev:
+    build:
+      context: .
+      target: dev
+    image: lesson-1-lab:dev
+    profiles: ["dev"]
