@@ -63,6 +63,13 @@ Stored in `.claude/skills/`, so every session has them:
 - Keep each lab self-contained, with a short `README.md` covering the task, how to run it and what was learned.
 - Research when the material is not enough or may be out of date, and cite sources.
 
+## Lab engineering standards
+
+- Write clean, high-quality code: small focused modules, clear names, type hints, tests for every module, and a linter and formatter that pass.
+- Every lab has a `Makefile` with commands to start, stop and test everything (`make help` lists them).
+- Everything runs in Docker: running, testing and viewing the results. The host needs only Docker and `make`.
+- Implement only the lab itself. Skip booklet steps this repository already covers, such as `/init`.
+
 ## Git and GitHub
 
 - Remote: `git@github.com:ey-engineering/ai-solution-architect.git`, default branch `main`, account `ey-engineering`.
