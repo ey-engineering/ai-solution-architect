@@ -1,0 +1,7 @@
+# Only the code goes into the images; data is mounted at run time.
+*
+!pyproject.toml
+!requirements-dev.txt
+!src
+!tests
+**/__pycache__
