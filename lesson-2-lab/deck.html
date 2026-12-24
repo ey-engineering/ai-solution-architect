@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandem: AI opportunity assessment</title>
+<style>
+:root{--ink:#17242e;--muted:#566570;--rule:#d3dade;--brand:#123c4a;--tint:#eaf1f3;--wait:#a3431a;--wait-tint:#fbf0ea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#cfd6da;color:var(--ink);font:20px/1.4 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:#fff}
+section{display:none;position:absolute;inset:0;padding:58px 72px 76px;flex-direction:column}
+section.on{display:flex}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+h2{font-size:36px;line-height:1.2;font-weight:650;letter-spacing:-.012em;color:var(--brand);margin-bottom:30px}
+h3{font-size:21px;font-weight:650}
+code{font:.92em Menlo,"JetBrains Mono",monospace}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{font-size:16px;font-weight:600;color:var(--muted);padding:0 14px 9px;border-bottom:2px solid var(--brand);vertical-align:bottom}
+td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+.mark{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:2px;vertical-align:2px;white-space:nowrap}
+.data{background:#d3e8da;color:#14492b}.testimony{background:#f8e5bd;color:#5f3d00}.assumption{background:#e1def2;color:#392c73}.no-data{background:#fff;color:#47545d;box-shadow:inset 0 0 0 1px #8b979f}
+.note{margin-top:auto;font-size:18px;padding-top:16px}
+.foot{position:absolute;left:72px;bottom:28px;font-size:15px;color:var(--muted)}
+.page{position:absolute;right:72px;bottom:28px;font-size:15px;color:var(--muted)}
+/* 1 cover */
+.cover{padding:0;flex-direction:row}
+.title-panel{width:680px;background:var(--brand);color:#fff;padding:72px 64px;display:flex;flex-direction:column}
+.org{font-size:26px;font-weight:650}
+h1{font-size:54px;line-height:1.12;font-weight:650;letter-spacing:-.02em;margin-top:150px;text-wrap:balance}
+.lead{font-size:24px;margin-top:32px;color:#cfe0e5}
+.aim{margin-top:auto;font-size:21px}
+.facts{flex:1;padding:72px 72px 64px 64px;display:flex;flex-direction:column}
+dl{display:grid;grid-template-columns:150px 1fr}
+dt,dd{padding:0 0 17px;margin-bottom:17px;border-bottom:1px solid var(--rule)}
+dt{font-weight:650;color:var(--brand)}
+.small{font-size:20px;margin:auto 0 14px;letter-spacing:0}
+.legend{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:17px}
+.legend .mark{margin-right:6px}
+/* 2 process map */
+.flowmap{table-layout:fixed;font-size:18px}
+.flowmap thead td{width:112px;border:0}
+.flowmap thead th{background:var(--brand);color:#fff;font-size:20px;border:0;padding:14px 8px 14px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.flowmap thead th.value{background:#2c7a4b}
+.flowmap thead th span{font-weight:400;margin-right:8px;opacity:.8}
+.flowmap tbody th{font-size:16px;padding:18px 10px 18px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+.flowmap tbody td{padding:16px 12px;border-left:1px solid var(--rule)}
+.flowmap .wait{background:var(--wait-tint)}.flowmap .wait b{display:block;color:var(--wait)}
+.takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:auto;padding-top:20px;border-top:2px solid var(--brand);font-size:19px}
+.takeaways.two{grid-template-columns:3fr 2fr}
+/* 3 waste */
+.split{display:grid;grid-template-columns:1fr 430px;gap:64px;align-items:start}
+.waste td{font-size:21px;padding:22px 14px}.waste td:first-child{width:31%;font-weight:600}
+aside{background:var(--tint);padding:34px 32px;display:flex;flex-direction:column;gap:22px}
+.bars{display:grid;gap:18px}.bars .name{display:block;font-size:17px;margin-bottom:7px}
+.bars div{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
+.bars .name{flex:0 0 100%}.bars i{height:22px;background:var(--brand);border-radius:0 4px 4px 0}
+.bars b{font-size:21px;white-space:nowrap}
+/* 4 scores */
+.split.wide{grid-template-columns:1fr 370px;gap:36px}
+.score{font-size:16.5px;line-height:1.36}
+.score td{padding:10px 8px}.score th{padding:0 8px 9px}
+.score td:nth-child(2){font-weight:600;width:142px}.score td:nth-child(4),.score td:nth-child(6){width:235px}
+.score td:nth-child(7){width:150px}
+.score .n{font-size:23px;font-weight:650;line-height:1;color:var(--brand);padding-right:2px;width:28px}
+.key{width:36px;padding-left:0!important}.key span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--brand);color:var(--brand);font-size:14px;font-weight:650}
+.lead-row{background:var(--tint)}.lead-row td:last-child{font-weight:650}.lead-row .key{padding-left:6px!important}.lead-row .key span{background:var(--brand);color:#fff}
+figcaption{font-size:18px;font-weight:650;margin-bottom:12px}
+svg{width:100%;display:block}svg text{font-size:14px;fill:var(--muted)}
+.start{fill:var(--tint)}.frame{fill:none;stroke:#8b979f}.cut{stroke:#8b979f;stroke-dasharray:4 4;fill:none}
+.quad text{font-weight:600;fill:var(--ink)}.ticks text,.axis text,.dots text{text-anchor:middle}
+.dots circle{fill:#fff;stroke:var(--brand);stroke-width:2}.dots .first{fill:var(--brand)}.dots text{font-weight:650;fill:var(--brand)}.dots .first+text{fill:#fff}
+/* 5 workflow */
+.flow{font-size:18px}.flow td{padding:7px 14px}
+.flow .over th{font-size:20px;color:var(--brand);border-bottom:0;padding-bottom:6px}
+.flow .group th{font-size:16px;color:var(--brand);padding:11px 14px 4px;border-bottom:1px solid var(--rule)}
+.flow td:nth-child(1){width:15%}.flow td:nth-child(2){width:10%;color:var(--muted)}
+.flow td:nth-child(3){font-weight:600;width:24%}
+.flow td:nth-child(5){width:22%;background:var(--tint);font-weight:650;color:var(--brand)}
+/* 6 KPIs */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:34px}
+.kpis>div{background:var(--tint);padding:22px 28px}
+.change{display:flex;align-items:center;gap:36px;margin-top:8px;font-size:18px}
+.change b{font-size:46px;line-height:1.15;font-weight:650;color:var(--brand);font-variant-numeric:tabular-nums}
+.change em{font-style:normal;font-size:34px;color:var(--muted)}
+.open td:first-child{width:68%}
+#nav{position:absolute;right:130px;bottom:21px;display:flex;gap:8px}
+#nav button{font:16px/1 inherit;color:var(--muted);background:#fff;border:1px solid var(--rule);border-radius:3px;padding:7px 13px;cursor:pointer}
+#nav button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{overflow:visible;height:auto;background:none}#stage{position:static;transform:none!important;height:auto}section{display:flex;position:relative;inset:auto;height:900px;break-after:page;break-inside:avoid}section:last-of-type{break-after:auto}#nav{display:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+<section aria-label="Slide 1 of 6" class=cover>
+<div class="title-panel">
+<p class="org">Tandem</p>
+<h1>Process discovery and an AI opportunity assessment</h1>
+<p class="lead">Handling customer requests<br>Process owner: Michal Levi, support team lead</p>
+<p class="aim">Tandem has opportunities to improve efficiency in its support process. This report shows where they are, which one to start with, and what still has to be measured.</p>
+</div>
+<div class="facts">
+<dl>
+<dt>Company</dt><dd>An Israeli SaaS company with about 40 employees and about 180 business customers <span class="mark testimony">Testimony</span>. It sells a platform for managing customer requests.</dd>
+<dt>Support team</dt><dd>Michal Levi, Omer Ben-David, Noa Sharabi and Daniel Azoulay</dd>
+<dt>Departments</dt><dd>Finance (Shira Edri), Product (Ron Malka), Engineering (Itai Gross). Yael Cohen, VP Customer Success, commissioned the work.</dd>
+<dt>Process today</dt><dd>Requests arrive on 5 channels <span class="mark data">Data</span>, are sorted once each morning and are answered by hand.</dd>
+<dt>Sources</dt><dd><code>customers.csv</code>, 100 requests, 20 May to 17 August 2026 <span class="mark data">Data</span><br><code>process-notes.md</code>, interview, procedure, handovers and emails <span class="mark testimony">Testimony</span></dd>
+</dl>
+<h2 class="small">How each number is marked</h2>
+<ul class="legend">
+<li><span class="mark data">Data</span> Counted from the file</li>
+<li><span class="mark testimony">Testimony</span> Said by someone, not measured</li>
+<li><span class="mark assumption">Assumption</span> Our judgment or proposal</li>
+<li><span class="mark no-data">No data</span> No source gives it</li>
+</ul>
+</div>
+<p class="page">1 / 6</p>
+</section>
+<section aria-label="Slide 2 of 6">
+<h2>Process mapping: where a request waits on its way to an answer</h2>
+<table class="flowmap"><thead><tr><td></td><th scope="col"><span>1</span>Intake</th><th scope="col"><span>2</span>Triage</th><th scope="col"><span>3</span>Search</th><th scope="col"><span>4</span>Ask</th><th scope="col"><span>5</span>Hand off</th><th scope="col" class=value><span>6</span>Answer</th><th scope="col"><span>7</span>Close</th></tr></thead>
+<tbody>
+<tr><th scope="row">Step</th><td>Arrives on 5 channels <span class="mark data">Data</span></td><td>Sort and assign</td><td>Look for an earlier answer in 3 places <span class="mark testimony">Testimony</span></td><td>Ask for missing details</td><td>Pass to another department</td><td>Write the answer</td><td>Close or reopen</td></tr>
+<tr><th scope="row">Actor</th><td>The system: 65 of 100<br>By hand, Michal Levi and Noa Sharabi: 35 of 100 <span class="mark data">Data</span></td><td>Michal Levi; when she is away, Omer Ben-David or Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi, then the customer</td><td>Shira Edri; Daniel Azoulay and Itai Gross; Ron Malka</td><td>Michal Levi, Omer Ben-David, Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi, the customer</td></tr>
+<tr><th scope="row">Handoff or wait</th><td class="wait"><b>Wait</b>Until triage at 8:15 the next morning <span class="mark testimony">Testimony</span></td><td class="pass">Handed over “within an hour” <span class="mark testimony">Testimony</span></td><td class="wait"><b>Wait</b>For a reply in the team chat <span class="mark no-data">No data</span></td><td class="wait"><b>Wait</b>1–2 days <span class="mark testimony">Testimony</span></td><td class="wait"><b>Wait</b>Finance 2–3 days, up to a week <span class="mark testimony">Testimony</span><br>Engineering <span class="mark no-data">No data</span><br>Product does not answer <span class="mark testimony">Testimony</span></td><td class="pass">Writing time <span class="mark no-data">No data</span></td><td class="pass">Customer returns within 1–2 days <span class="mark testimony">Testimony</span><br>How often <span class="mark no-data">No data</span></td></tr>
+</tbody></table>
+<div class="takeaways">
+<p><b>Four steps end in a wait.</b> The longest stated wait is for Finance, up to a week before quarter end <span class="mark testimony">Testimony</span>.</p>
+<p><b>Only step 6 adds value for the customer</b> <span class="mark assumption">Assumption</span>. Every other step prepares, moves or repeats work.</p>
+<p><b>The weekly report is a separate process.</b> A date starts it, not a request, and its reader is Yael Cohen.</p>
+</div>
+<p class="foot">Tandem: AI opportunity assessment</p><p class="page">2 / 6</p>
+</section>
+<section aria-label="Slide 3 of 6">
+<h2>Waste against value: where the time goes, and the evidence</h2>
+<div class="split">
+<table class="waste">
+<thead><tr><th scope="col">Waste</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+<tr><td>Long waits between steps</td><td>Missing details cost 1–2 days, in “half the requests” <span class="mark testimony">Testimony</span><br>Finance answers in 2–3 days, up to a week <span class="mark testimony">Testimony</span></td></tr>
+<tr><td>The same information entered again and again</td><td>Noa Sharabi wrote one answer “at least the fifth time” in a month <span class="mark testimony">Testimony</span></td></tr>
+<tr><td>Manual copying between tools</td><td>35 of 100 requests are typed in: phone 20, WhatsApp 15 <span class="mark data">Data</span></td></tr>
+<tr><td>Rework caused by an earlier error</td><td>4 requests misclassified in a week; 3 faults restarted from zero, half an hour each <span class="mark testimony">Testimony</span></td></tr>
+<tr><td>Knowledge locked in one person</td><td>No weekly report went out while Michal Levi was away <span class="mark testimony">Testimony</span></td></tr>
+</tbody>
+</table>
+<aside>
+<h3>Read the file with care</h3>
+<p>Requests in July, by source</p>
+<div class="bars" role="img" aria-label="Requests in July: 26 in customers.csv, over 250 according to Michal Levi">
+<div><span class="name">In <code>customers.csv</code> <span class="mark data">Data</span></span><i style="width:26px"></i><b>26</b></div>
+<div><span class="name">Michal Levi <span class="mark testimony">Testimony</span></span><i style="width:250px"></i><b>over 250</b></div>
+</div>
+<p>The file and the team do not agree, so percentages from the file describe the file, not yet Tandem.</p>
+</aside>
+</div>
+<p class="note">Share of time that adds value: <span class="mark no-data">No data</span>. Work time is missing in 6 of 7 steps.</p>
+<p class="foot">Tandem: AI opportunity assessment</p><p class="page">3 / 6</p>
+</section>
+<section aria-label="Slide 4 of 6">
+<h2>Seven opportunities, scored: start with the weekly report</h2>
+<div class="split wide">
+<table class="score">
+<thead><tr><th></th><th scope="col">Opportunity</th><th scope="col" colspan="2">Business value</th><th scope="col" colspan="2">Complexity</th><th scope="col">Rough ROI</th><th scope="col">Priority</th></tr></thead>
+<tbody>
+<tr class=lead-row><td class="key"><span>A</span></td><td>Weekly report</td><td class="n">3</td><td>A weekly task described in two sources; removes a single point of failure</td><td class="n">3</td><td>Structured input, but the summary goes to a VP</td><td>At most $15,600–19,500 a year <span class="mark testimony">Testimony</span></td><td>Start</td></tr>
+<tr><td class="key"><span>B</span></td><td>Missing details on arrival</td><td class="n">4</td><td>Directly shortens a wait of 1–2 days that customers feel <span class="mark testimony">Testimony</span></td><td class="n">3</td><td>Required fields cover only the web form, 21 of 100 <span class="mark data">Data</span></td><td><span class="mark no-data">No data</span></td><td>After a two-week count</td></tr>
+<tr><td class="key"><span>C</span></td><td>Search past answers</td><td class="n">3</td><td>One documented failure; frequency unknown</td><td class="n">2</td><td>The answers exist and nothing is generated</td><td><span class="mark no-data">No data</span></td><td>After logging 20 searches</td></tr>
+<tr><td class="key"><span>D</span></td><td>Suggested category</td><td class="n">3</td><td>Triage takes 45 minutes a day <span class="mark testimony">Testimony</span>; she still has to read each request</td><td class="n">3</td><td>Categories disputed: 4 in the procedure <span class="mark testimony">Testimony</span>, 3 in the system <span class="mark data">Data</span></td><td><span class="mark no-data">No data</span></td><td>Blocked until agreed</td></tr>
+<tr><td class="key"><span>E</span></td><td>WhatsApp intake</td><td class="n">2</td><td>Affects 15 of 100 requests <span class="mark data">Data</span></td><td class="n">2</td><td>A standard connection, not AI</td><td><span class="mark no-data">No data</span></td><td>Maybe later</td></tr>
+<tr><td class="key"><span>F</span></td><td>Phone transcription</td><td class="n">4</td><td>The only channel where information is lost <span class="mark testimony">Testimony</span></td><td class="n">4</td><td>Needs consent; a call cannot be checked in under a minute</td><td><span class="mark no-data">No data</span></td><td>Pilot only</td></tr>
+<tr><td class="key"><span>G</span></td><td>Track handed-off requests</td><td class="n">2</td><td>Shows the wait, does not shorten it</td><td class="n">4</td><td>The system records no handoff, status or time</td><td>Not calculated</td><td>Removed</td></tr>
+</tbody></table>
+<figure><figcaption>Impact against complexity</figcaption><svg viewBox="0 0 370 372" role="img" aria-label="Impact against complexity matrix. Start: weekly report, missing details, search past answers, suggested category. Pilot: phone transcription. Maybe later: WhatsApp intake. Avoid: tracking handed-off requests.">
+<rect class="start" x="68.0" y="22.0" width="168.0" height="168.0"/>
+<rect class="frame" x="68.0" y="22.0" width="280.0" height="280.0"/>
+<path class="cut" d="M236.0 22.0V302.0M68.0 190.0H348.0"/>
+<g class="quad"><text x="78.0" y="44.0">Start</text><text x="246.0" y="44.0">Plan a pilot</text><text x="78.0" y="292.0">Maybe later</text><text x="246.0" y="292.0">Avoid</text></g>
+<g class="ticks"><text x="96" y="322.0">1</text><text x="54.0" y="279">1</text><text x="152" y="322.0">2</text><text x="54.0" y="223">2</text><text x="208" y="322.0">3</text><text x="54.0" y="167">3</text><text x="264" y="322.0">4</text><text x="54.0" y="111">4</text><text x="320" y="322.0">5</text><text x="54.0" y="55">5</text></g>
+<g class="axis"><text x="208" y="346.0">Complexity</text><text transform="translate(32.0 162) rotate(-90)">Impact (business value)</text></g>
+<g class="dots"><g><circle cx="194" cy="162" r="13" class="first"/><text x="194" y="167.5">A</text></g><g><circle cx="208" cy="106" r="13"/><text x="208" y="111.5">B</text></g><g><circle cx="152" cy="162" r="13"/><text x="152" y="167.5">C</text></g><g><circle cx="222" cy="162" r="13"/><text x="222" y="167.5">D</text></g><g><circle cx="152" cy="218" r="13"/><text x="152" y="223.5">E</text></g><g><circle cx="264" cy="106" r="13"/><text x="264" y="111.5">F</text></g><g><circle cx="264" cy="218" r="13"/><text x="264" y="223.5">G</text></g></g>
+</svg></figure>
+</div>
+<p class="note">Scores from 1 to 5 and the proposed counts are judgments <span class="mark assumption">Assumption</span>. Value 3 and above is high; complexity 3 and below is low. Hourly cost $150 <span class="mark assumption">Assumption</span>, an example. Annual cost <span class="mark no-data">No data</span>, so the amount is a saving before costs.</p>
+<p class="foot">Tandem: AI opportunity assessment</p><p class="page">4 / 6</p>
+</section>
+<section aria-label="Slide 5 of 6">
+<h2>The weekly report with human approval: the AI prepares, a named person approves</h2>
+<table class="flow">
+<thead><tr class="over"><th colspan="2" scope="colgroup">Before</th><th colspan="3" scope="colgroup">After</th></tr>
+<tr><th scope="col">Step</th><th scope="col">Who does it</th><th scope="col">Step</th><th scope="col">What the AI does</th><th scope="col">Approving person</th></tr></thead>
+<tbody><tr class="group"><th colspan="5" scope="rowgroup">Every week</th></tr>
+<tr><td>Export a CSV</td><td>Michal Levi</td><td>Pull the week’s requests</td><td>Pulls a fixed date range, shows the row count</td><td>Michal Levi</td></tr>
+<tr><td>Build a pivot table</td><td>Michal Levi</td><td>Build the summary table</td><td>Counts by category, channel and day</td><td>Michal Levi</td></tr>
+<tr><td>Prepare two charts</td><td>Michal Levi</td><td>Draw the two charts</td><td>Draws them from the approved table</td><td>Michal Levi</td></tr>
+<tr><td>Write the summary</td><td>Michal Levi</td><td>Draft the summary</td><td>Drafts 3–5 sentences <span class="mark assumption">Assumption</span>, each naming its number</td><td>Michal Levi edits and approves</td></tr>
+<tr><td>Send by email</td><td>Michal Levi</td><td>Send the report</td><td>Prepares the email, never sends it</td><td>Michal Levi presses send</td></tr>
+</tbody><tbody><tr class="group"><th colspan="5" scope="rowgroup">When something looks wrong</th></tr>
+<tr><td>No check</td><td>Nobody</td><td>Unusual number or incomplete export</td><td>Holds the report</td><td>Michal Levi or Omer Ben-David</td></tr>
+<tr><td>No check</td><td>Nobody</td><td>Sentence without a number</td><td>Leaves it out and lists it</td><td>Michal Levi</td></tr>
+</tbody><tbody><tr class="group"><th colspan="5" scope="rowgroup">When people are away</th></tr>
+<tr><td>Michal away: no report</td><td>Nobody</td><td>Michal away: the report goes out</td><td>Prepares everything as usual</td><td>Omer Ben-David</td></tr>
+<tr><td>Both away: no report</td><td>Nobody</td><td>Both away: the report waits</td><td>Holds it and tells Yael</td><td>Yael Cohen</td></tr>
+</tbody>
+</table>
+<p class="note"><b>Why it goes first:</b> its baseline, 2–2.5 hours every Sunday <span class="mark testimony">Testimony</span>, does not depend on the disputed request volume. <b>Its limit:</b> it frees Michal Levi’s time but does not shorten any customer’s wait.</p>
+<p class="foot">Tandem: AI opportunity assessment</p><p class="page">5 / 6</p>
+</section>
+<section aria-label="Slide 6 of 6">
+<h2>How we will know it worked, and what is still open</h2>
+<div class="kpis">
+<div><h3>Michal Levi’s time on the weekly report</h3><p class="change"><span><b>120</b> minutes a week<br>Today <span class="mark testimony">Testimony</span></span><em aria-label="to">→</em><span><b>30</b> minutes a week<br>Target <span class="mark assumption">Assumption</span></span></p></div>
+<div><h3>People who can get the report out</h3><p class="change"><span><b>1</b> person<br>Today <span class="mark testimony">Testimony</span></span><em aria-label="to">→</em><span><b>2</b> people<br>Target <span class="mark assumption">Assumption</span></span></p></div>
+</div>
+<table class="open">
+<thead><tr><th scope="col">Open question</th><th scope="col">Who can answer</th></tr></thead>
+<tbody>
+<tr><td>Where does <code>customers.csv</code> come from?</td><td>Michal Levi</td></tr>
+<tr><td>How many requests arrive in a full month? Sources range from 33 <span class="mark data">Data</span> to over 250 <span class="mark testimony">Testimony</span></td><td>Michal Levi</td></tr>
+<tr><td>What are the build, maintenance and real hourly costs? <span class="mark no-data">No data</span></td><td>Yael Cohen</td></tr>
+<tr><td>How many requests lack details, and how often does a search fail? <span class="mark no-data">No data</span></td><td>Omer Ben-David, Noa Sharabi</td></tr>
+<tr><td>Three categories or four? Is Omer Ben-David the stand-in?</td><td>Michal Levi and Yael Cohen</td></tr>
+</tbody>
+</table>
+<div class="takeaways two">
+<p><b>Yael Cohen asked how many requests are the same question coming back.</b> In the sample, 17 of 100 repeat an earlier one <span class="mark data">Data</span>. The real share at Tandem: <span class="mark no-data">No data</span>.</p>
+<p><b>Next step:</b> Michal Levi times the report on three Sundays, before anything is built.</p>
+</div>
+<p class="foot">Tandem: AI opportunity assessment</p><p class="page">6 / 6</p>
+</section>
+<nav id="nav" aria-label="Slides"><button id="previous" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav>
+</main>
+<script>
+const stage=document.getElementById("stage"),slides=[...document.querySelectorAll("section")];
+let current=0;
+function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>slide.classList.toggle("on",i===current))}
+function fit(){const scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${scale}) translate(-50%,-50%)`}
+document.getElementById("previous").onclick=()=>show(current-1);
+document.getElementById("next").onclick=()=>show(current+1);
+addEventListener("keydown",event=>{if(event.key==="ArrowRight")show(current+1);if(event.key==="ArrowLeft")show(current-1)});
+addEventListener("resize",fit);fit();show(0);
+</script>
+</body>
+</html>

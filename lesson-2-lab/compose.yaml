@@ -1,0 +1,34 @@
+name: lesson-2-lab
+
+services:
+  # Counts the evidence in customers.csv and writes ./output/evidence.md.
+  evidence:
+    build:
+      context: .
+      target: runtime
+    image: lesson-2-lab:runtime
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - .:/lab:ro
+      - ./output:/app/output
+
+  # Serves the deck and the evidence, on this computer only.
+  viewer:
+    image: lesson-2-lab:runtime
+    entrypoint: ["python", "-m", "http.server", "8000", "--directory", "/srv"]
+    command: []
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    ports:
+      - "127.0.0.1:${VIEWER_PORT:-8002}:8000"
+    volumes:
+      - ./deck.html:/srv/deck.html:ro
+      - ./output/evidence.md:/srv/evidence.md:ro
+    restart: unless-stopped
+
+  # Runs tests and lint checks.
+  dev:
+    build:
+      context: .
+      target: dev
+    image: lesson-2-lab:dev
+    profiles: ["dev"]
