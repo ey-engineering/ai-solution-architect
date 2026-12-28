@@ -38,32 +38,35 @@ dt{font-weight:650;color:var(--brand)}
 .legend{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:17px}
 .legend .mark{margin-right:6px}
 /* 2 process map */
-.flowmap{table-layout:fixed;font-size:18px}
-.flowmap thead td{width:112px;border:0}
-.flowmap thead th{background:var(--brand);color:#fff;font-size:20px;border:0;padding:14px 8px 14px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.flowmap{table-layout:fixed;font-size:17px;line-height:1.35}
+.flowmap thead td{width:92px;border:0}
+.flowmap thead th{background:var(--brand);color:#fff;font-size:20px;border:0;padding:11px 8px 11px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
 .flowmap thead th.value{background:#2c7a4b}
 .flowmap thead th span{font-weight:400;margin-right:8px;opacity:.8}
-.flowmap tbody th{font-size:16px;padding:18px 10px 18px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
-.flowmap tbody td{padding:16px 12px;border-left:1px solid var(--rule)}
+.flowmap tbody th{font-size:16px;padding:12px 8px 12px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+.flowmap tbody td{padding:11px 11px;border-left:1px solid var(--rule)}
 .flowmap .wait{background:var(--wait-tint)}.flowmap .wait b{display:block;color:var(--wait)}
 .takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:auto;padding-top:20px;border-top:2px solid var(--brand);font-size:19px}
+.flowmap+.takeaways{font-size:17px;gap:40px;padding-top:14px}
 .takeaways.two{grid-template-columns:3fr 2fr}
 /* 3 waste */
-.split{display:grid;grid-template-columns:1fr 430px;gap:64px;align-items:start}
-.waste td{font-size:21px;padding:22px 14px}.waste td:first-child{width:31%;font-weight:600}
-aside{background:var(--tint);padding:34px 32px;display:flex;flex-direction:column;gap:22px}
+.split{display:grid;grid-template-columns:1fr 370px;gap:44px;align-items:start}
+.waste td{font-size:20px;padding:20px 14px}.waste td:first-child{width:24%;font-weight:600}.waste td:last-child{width:31%}
+.opp{display:flex;gap:10px;font-weight:600}.opp+.opp{margin-top:8px}
+aside{background:var(--tint);padding:30px 28px;display:flex;flex-direction:column;gap:22px}
 .bars{display:grid;gap:18px}.bars .name{display:block;font-size:17px;margin-bottom:7px}
 .bars div{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
 .bars .name{flex:0 0 100%}.bars i{height:22px;background:var(--brand);border-radius:0 4px 4px 0}
 .bars b{font-size:21px;white-space:nowrap}
 /* 4 scores */
-.split.wide{grid-template-columns:1fr 370px;gap:36px}
-.score{font-size:16.5px;line-height:1.36}
-.score td{padding:10px 8px}.score th{padding:0 8px 9px}
-.score td:nth-child(2){font-weight:600;width:142px}.score td:nth-child(4),.score td:nth-child(6){width:235px}
-.score td:nth-child(7){width:150px}
+.split.wide{grid-template-columns:1fr 306px;gap:24px}
+.score{font-size:15.5px;line-height:1.34}
+.score td{padding:7px 7px}.score th{padding:0 7px 8px}
+.score td:nth-child(2){font-weight:600;width:122px}.score td:nth-child(3){width:150px}.score td:nth-child(8){width:212px}.score td:nth-child(9){width:104px}
+.keep{white-space:nowrap}
+.logic{margin-top:14px;padding:18px 20px;background:var(--tint);font-size:16px;display:grid;gap:9px}.logic h3{font-size:17px}
 .score .n{font-size:23px;font-weight:650;line-height:1;color:var(--brand);padding-right:2px;width:28px}
-.key{width:36px;padding-left:0!important}.key span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--brand);color:var(--brand);font-size:14px;font-weight:650}
+.key{width:36px;padding-left:0!important}.key span,.letter{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--brand);color:var(--brand);font-size:14px;font-weight:650}
 .lead-row{background:var(--tint)}.lead-row td:last-child{font-weight:650}.lead-row .key{padding-left:6px!important}.lead-row .key span{background:var(--brand);color:#fff}
 figcaption{font-size:18px;font-weight:650;margin-bottom:12px}
 svg{width:100%;display:block}svg text{font-size:14px;fill:var(--muted)}
@@ -78,12 +81,13 @@ svg{width:100%;display:block}svg text{font-size:14px;fill:var(--muted)}
 .flow td:nth-child(3){font-weight:600;width:24%}
 .flow td:nth-child(5){width:22%;background:var(--tint);font-weight:650;color:var(--brand)}
 /* 6 KPIs */
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:34px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:24px}
 .kpis>div{background:var(--tint);padding:22px 28px}
 .change{display:flex;align-items:center;gap:36px;margin-top:8px;font-size:18px}
 .change b{font-size:46px;line-height:1.15;font-weight:650;color:var(--brand);font-variant-numeric:tabular-nums}
 .change em{font-style:normal;font-size:34px;color:var(--muted)}
-.open td:first-child{width:68%}
+.why{margin-top:12px;padding-top:12px;border-top:1px solid #c5d3d8;font-size:17px}
+.open td{padding:9px 14px}.open td:first-child{width:50%}.open td:nth-child(2){width:28%}
 #nav{position:absolute;right:130px;bottom:21px;display:flex;gap:8px}
 #nav button{font:16px/1 inherit;color:var(--muted);background:#fff;border:1px solid var(--rule);border-radius:3px;padding:7px 13px;cursor:pointer}
 #nav button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
@@ -122,9 +126,11 @@ svg{width:100%;display:block}svg text{font-size:14px;fill:var(--muted)}
 <h2>Process mapping: where a request waits on its way to an answer</h2>
 <table class="flowmap"><thead><tr><td></td><th scope="col"><span>1</span>Intake</th><th scope="col"><span>2</span>Triage</th><th scope="col"><span>3</span>Search</th><th scope="col"><span>4</span>Ask</th><th scope="col"><span>5</span>Hand off</th><th scope="col" class=value><span>6</span>Answer</th><th scope="col"><span>7</span>Close</th></tr></thead>
 <tbody>
+<tr><th scope="row">Trigger</th><td>A customer writes or calls</td><td>Michal Levi opens the table at 8:15 <span class="mark testimony">Testimony</span></td><td>An agent opens the request</td><td>Details are missing, in “half the requests” <span class="mark testimony">Testimony</span></td><td>Someone outside the team has to answer</td><td>There is enough information to answer</td><td>The answer is sent</td></tr>
 <tr><th scope="row">Step</th><td>Arrives on 5 channels <span class="mark data">Data</span></td><td>Sort and assign</td><td>Look for an earlier answer in 3 places <span class="mark testimony">Testimony</span></td><td>Ask for missing details</td><td>Pass to another department</td><td>Write the answer</td><td>Close or reopen</td></tr>
-<tr><th scope="row">Actor</th><td>The system: 65 of 100<br>By hand, Michal Levi and Noa Sharabi: 35 of 100 <span class="mark data">Data</span></td><td>Michal Levi; when she is away, Omer Ben-David or Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi, then the customer</td><td>Shira Edri; Daniel Azoulay and Itai Gross; Ron Malka</td><td>Michal Levi, Omer Ben-David, Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi, the customer</td></tr>
+<tr><th scope="row">Actor</th><td>The system, 65 of 100; Michal Levi and Noa Sharabi by hand, 35 <span class="mark data">Data</span></td><td>Michal Levi; when she is away, Omer Ben-David or Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi, then the customer</td><td>Shira Edri; Daniel Azoulay and Itai Gross; Ron Malka</td><td>Michal Levi, Omer Ben-David, Noa Sharabi</td><td>Omer Ben-David, Noa Sharabi, the customer</td></tr>
 <tr><th scope="row">Handoff or wait</th><td class="wait"><b>Wait</b>Until triage at 8:15 the next morning <span class="mark testimony">Testimony</span></td><td class="pass">Handed over “within an hour” <span class="mark testimony">Testimony</span></td><td class="wait"><b>Wait</b>For a reply in the team chat <span class="mark no-data">No data</span></td><td class="wait"><b>Wait</b>1–2 days <span class="mark testimony">Testimony</span></td><td class="wait"><b>Wait</b>Finance 2–3 days, up to a week <span class="mark testimony">Testimony</span><br>Engineering <span class="mark no-data">No data</span><br>Product does not answer <span class="mark testimony">Testimony</span></td><td class="pass">Writing time <span class="mark no-data">No data</span></td><td class="pass">Customer returns within 1–2 days <span class="mark testimony">Testimony</span><br>How often <span class="mark no-data">No data</span></td></tr>
+<tr class="output"><th scope="row">Output</th><td>A row in the system</td><td>A classified request with a named owner</td><td>An earlier answer, or a decision to write a new one</td><td>The details, or a request closed without a solution</td><td>An answer, a Jira ticket, or a request that piles up</td><td>An answer that nobody can find again later</td><td>A closed request, or a new start at step&nbsp;1</td></tr>
 </tbody></table>
 <div class="takeaways">
 <p><b>Four steps end in a wait.</b> The longest stated wait is for Finance, up to a week before quarter end <span class="mark testimony">Testimony</span>.</p>
@@ -137,43 +143,43 @@ svg{width:100%;display:block}svg text{font-size:14px;fill:var(--muted)}
 <h2>Waste against value: where the time goes, and the evidence</h2>
 <div class="split">
 <table class="waste">
-<thead><tr><th scope="col">Waste</th><th scope="col">Evidence</th></tr></thead>
+<thead><tr><th scope="col">Waste</th><th scope="col">Evidence</th><th scope="col">Opportunity it leads to</th></tr></thead>
 <tbody>
-<tr><td>Long waits between steps</td><td>Missing details cost 1–2 days, in “half the requests” <span class="mark testimony">Testimony</span><br>Finance answers in 2–3 days, up to a week <span class="mark testimony">Testimony</span></td></tr>
-<tr><td>The same information entered again and again</td><td>Noa Sharabi wrote one answer “at least the fifth time” in a month <span class="mark testimony">Testimony</span></td></tr>
-<tr><td>Manual copying between tools</td><td>35 of 100 requests are typed in: phone 20, WhatsApp 15 <span class="mark data">Data</span></td></tr>
-<tr><td>Rework caused by an earlier error</td><td>4 requests misclassified in a week; 3 faults restarted from zero, half an hour each <span class="mark testimony">Testimony</span></td></tr>
-<tr><td>Knowledge locked in one person</td><td>No weekly report went out while Michal Levi was away <span class="mark testimony">Testimony</span></td></tr>
+<tr><td>Long waits between steps</td><td>Missing details cost 1–2 days, in “half the requests” <span class="mark testimony">Testimony</span><br>Finance answers in 2–3 days, up to a week <span class="mark testimony">Testimony</span></td><td><p class="opp"><span class="letter">B</span>Missing details on arrival</p><p class="opp"><span class="letter">G</span>Track handed-off requests</p></td></tr>
+<tr><td>The same information entered again and again</td><td>Noa Sharabi wrote one answer “at least the fifth time” in a month <span class="mark testimony">Testimony</span></td><td><p class="opp"><span class="letter">C</span>Search past answers</p></td></tr>
+<tr><td>Manual copying between tools</td><td>35 of 100 requests are typed in: phone 20, WhatsApp 15 <span class="mark data">Data</span></td><td><p class="opp"><span class="letter">E</span>WhatsApp intake</p><p class="opp"><span class="letter">F</span>Phone transcription</p></td></tr>
+<tr><td>Rework caused by an earlier error</td><td>4 requests misclassified in a week; 3 faults restarted from zero, half an hour each <span class="mark testimony">Testimony</span></td><td><p class="opp"><span class="letter">D</span>Suggested category</p></td></tr>
+<tr><td>Knowledge locked in one person</td><td>No weekly report went out while Michal Levi was away <span class="mark testimony">Testimony</span></td><td><p class="opp"><span class="letter">A</span>Weekly report</p></td></tr>
 </tbody>
 </table>
 <aside>
 <h3>Read the file with care</h3>
 <p>Requests in July, by source</p>
 <div class="bars" role="img" aria-label="Requests in July: 26 in customers.csv, over 250 according to Michal Levi">
-<div><span class="name">In <code>customers.csv</code> <span class="mark data">Data</span></span><i style="width:26px"></i><b>26</b></div>
-<div><span class="name">Michal Levi <span class="mark testimony">Testimony</span></span><i style="width:250px"></i><b>over 250</b></div>
+<div><span class="name">In <code>customers.csv</code> <span class="mark data">Data</span></span><i style="width:21px"></i><b>26</b></div>
+<div><span class="name">Michal Levi <span class="mark testimony">Testimony</span></span><i style="width:200px"></i><b>over 250</b></div>
 </div>
 <p>The file and the team do not agree, so percentages from the file describe the file, not yet Tandem.</p>
 </aside>
 </div>
-<p class="note">Share of time that adds value: <span class="mark no-data">No data</span>. Work time is missing in 6 of 7 steps.</p>
+<p class="note">Share of time that adds value: <span class="mark no-data">No data</span>. Work time is missing in 6 of 7 steps. The letters are the opportunities scored on the next slide.</p>
 <p class="foot">Tandem: AI opportunity assessment</p><p class="page">3 / 6</p>
 </section>
 <section aria-label="Slide 4 of 6">
 <h2>Seven opportunities, scored: start with the weekly report</h2>
 <div class="split wide">
 <table class="score">
-<thead><tr><th></th><th scope="col">Opportunity</th><th scope="col" colspan="2">Business value</th><th scope="col" colspan="2">Complexity</th><th scope="col">Rough ROI</th><th scope="col">Priority</th></tr></thead>
+<thead><tr><th></th><th scope="col">Opportunity</th><th scope="col">Team or process</th><th scope="col" colspan="2">Business value</th><th scope="col" colspan="2">Complexity</th><th scope="col">Rough ROI</th><th scope="col">Priority</th></tr></thead>
 <tbody>
-<tr class=lead-row><td class="key"><span>A</span></td><td>Weekly report</td><td class="n">3</td><td>A weekly task described in two sources; removes a single point of failure</td><td class="n">3</td><td>Structured input, but the summary goes to a VP</td><td>At most $15,600–19,500 a year <span class="mark testimony">Testimony</span></td><td>Start</td></tr>
-<tr><td class="key"><span>B</span></td><td>Missing details on arrival</td><td class="n">4</td><td>Directly shortens a wait of 1–2 days that customers feel <span class="mark testimony">Testimony</span></td><td class="n">3</td><td>Required fields cover only the web form, 21 of 100 <span class="mark data">Data</span></td><td><span class="mark no-data">No data</span></td><td>After a two-week count</td></tr>
-<tr><td class="key"><span>C</span></td><td>Search past answers</td><td class="n">3</td><td>One documented failure; frequency unknown</td><td class="n">2</td><td>The answers exist and nothing is generated</td><td><span class="mark no-data">No data</span></td><td>After logging 20 searches</td></tr>
-<tr><td class="key"><span>D</span></td><td>Suggested category</td><td class="n">3</td><td>Triage takes 45 minutes a day <span class="mark testimony">Testimony</span>; she still has to read each request</td><td class="n">3</td><td>Categories disputed: 4 in the procedure <span class="mark testimony">Testimony</span>, 3 in the system <span class="mark data">Data</span></td><td><span class="mark no-data">No data</span></td><td>Blocked until agreed</td></tr>
-<tr><td class="key"><span>E</span></td><td>WhatsApp intake</td><td class="n">2</td><td>Affects 15 of 100 requests <span class="mark data">Data</span></td><td class="n">2</td><td>A standard connection, not AI</td><td><span class="mark no-data">No data</span></td><td>Maybe later</td></tr>
-<tr><td class="key"><span>F</span></td><td>Phone transcription</td><td class="n">4</td><td>The only channel where information is lost <span class="mark testimony">Testimony</span></td><td class="n">4</td><td>Needs consent; a call cannot be checked in under a minute</td><td><span class="mark no-data">No data</span></td><td>Pilot only</td></tr>
-<tr><td class="key"><span>G</span></td><td>Track handed-off requests</td><td class="n">2</td><td>Shows the wait, does not shorten it</td><td class="n">4</td><td>The system records no handoff, status or time</td><td>Not calculated</td><td>Removed</td></tr>
+<tr class=lead-row><td class="key"><span>A</span></td><td>Weekly report</td><td>Michal Levi, weekly report process</td><td class="n">3</td><td>A weekly task described in two sources; removes a single point of failure</td><td class="n">3</td><td>Structured input, but the summary goes to a VP</td><td>At most <b>$15,600–19,500</b> a year <span class="mark testimony">Testimony</span></td><td>Start</td></tr>
+<tr><td class="key"><span>B</span></td><td>Missing details on arrival</td><td>Omer Ben-David, Noa Sharabi; steps 1 and 4</td><td class="n">4</td><td>Directly shortens a wait of <span class="keep">1–2 days</span> that customers feel <span class="mark testimony">Testimony</span></td><td class="n">3</td><td>Required fields cover only the web form, 21 of 100 <span class="mark data">Data</span></td><td>Total <span class="mark no-data">No data</span><br><b>$510–3,750</b> a year per minute saved per request</td><td>After a two-week count</td></tr>
+<tr><td class="key"><span>C</span></td><td>Search past answers</td><td>All three who answer; step&nbsp;3</td><td class="n">3</td><td>One documented failure; frequency unknown</td><td class="n">2</td><td>The answers exist and nothing is generated</td><td>Total <span class="mark no-data">No data</span><br>At most <b>$990–7,500</b> a year per minute saved per request</td><td>After logging 20 searches</td></tr>
+<tr><td class="key"><span>D</span></td><td>Suggested category</td><td>Michal Levi; step&nbsp;2</td><td class="n">3</td><td>Triage takes 45 minutes a day <span class="mark testimony">Testimony</span>; she still has to read each request</td><td class="n">3</td><td>Categories disputed: 4 in the procedure <span class="mark testimony">Testimony</span>, 3 in the system <span class="mark data">Data</span></td><td>Total <span class="mark no-data">No data</span><br><b>$2.50</b> a working day per minute saved</td><td>Blocked until agreed</td></tr>
+<tr><td class="key"><span>E</span></td><td>WhatsApp intake</td><td>Michal Levi; step&nbsp;1</td><td class="n">2</td><td>Affects 15 of 100 requests <span class="mark data">Data</span></td><td class="n">2</td><td>A standard connection, not AI</td><td>Total <span class="mark no-data">No data</span><br><b>$150–1,140</b> a year per minute saved per message</td><td>Maybe later</td></tr>
+<tr><td class="key"><span>F</span></td><td>Phone transcription</td><td>Michal Levi, Noa Sharabi; step&nbsp;1</td><td class="n">4</td><td>The only channel where information is lost <span class="mark testimony">Testimony</span></td><td class="n">4</td><td>Needs consent; a call cannot be checked in under a minute</td><td>Total <span class="mark no-data">No data</span><br><b>$210–1,500</b> a year per minute saved per call</td><td>Pilot only</td></tr>
+<tr><td class="key"><span>G</span></td><td>Track handed-off requests</td><td>Finance, Product, Engineering; step&nbsp;5</td><td class="n">2</td><td>Shows the wait, does not shorten it</td><td class="n">4</td><td>The system records no handoff, status or time</td><td>Not calculated: no input to act on</td><td>Removed</td></tr>
 </tbody></table>
-<figure><figcaption>Impact against complexity</figcaption><svg viewBox="0 0 370 372" role="img" aria-label="Impact against complexity matrix. Start: weekly report, missing details, search past answers, suggested category. Pilot: phone transcription. Maybe later: WhatsApp intake. Avoid: tracking handed-off requests.">
+<figure><figcaption>Impact against complexity</figcaption><svg viewBox="22 12 334 342" role="img" aria-label="Impact against complexity matrix. Start: weekly report, missing details, search past answers, suggested category. Pilot: phone transcription. Maybe later: WhatsApp intake. Avoid: tracking handed-off requests.">
 <rect class="start" x="68.0" y="22.0" width="168.0" height="168.0"/>
 <rect class="frame" x="68.0" y="22.0" width="280.0" height="280.0"/>
 <path class="cut" d="M236.0 22.0V302.0M68.0 190.0H348.0"/>
@@ -181,9 +187,13 @@ svg{width:100%;display:block}svg text{font-size:14px;fill:var(--muted)}
 <g class="ticks"><text x="96" y="322.0">1</text><text x="54.0" y="279">1</text><text x="152" y="322.0">2</text><text x="54.0" y="223">2</text><text x="208" y="322.0">3</text><text x="54.0" y="167">3</text><text x="264" y="322.0">4</text><text x="54.0" y="111">4</text><text x="320" y="322.0">5</text><text x="54.0" y="55">5</text></g>
 <g class="axis"><text x="208" y="346.0">Complexity</text><text transform="translate(32.0 162) rotate(-90)">Impact (business value)</text></g>
 <g class="dots"><g><circle cx="194" cy="162" r="13" class="first"/><text x="194" y="167.5">A</text></g><g><circle cx="208" cy="106" r="13"/><text x="208" y="111.5">B</text></g><g><circle cx="152" cy="162" r="13"/><text x="152" y="167.5">C</text></g><g><circle cx="222" cy="162" r="13"/><text x="222" y="167.5">D</text></g><g><circle cx="152" cy="218" r="13"/><text x="152" y="223.5">E</text></g><g><circle cx="264" cy="106" r="13"/><text x="264" y="111.5">F</text></g><g><circle cx="264" cy="218" r="13"/><text x="264" y="223.5">G</text></g></g>
-</svg></figure>
+</svg>
+<div class="logic"><h3>How the ROI is calculated</h3>
+<p>Monthly volume × time saved per action × hourly cost × 12 − annual cost</p>
+<p><b>Weekly report:</b> 4.33 reports × <span class="keep">2–2.5 hours</span> <span class="mark testimony">Testimony</span> × $150 × 12 = $15,600–19,500</p>
+<p>$150 an hour is an example <span class="mark assumption">Assumption</span>. Annual cost <span class="mark no-data">No data</span>, so every amount is a saving before costs.</p></div></figure>
 </div>
-<p class="note">Scores from 1 to 5 and the proposed counts are judgments <span class="mark assumption">Assumption</span>. Value 3 and above is high; complexity 3 and below is low. Hourly cost $150 <span class="mark assumption">Assumption</span>, an example. Annual cost <span class="mark no-data">No data</span>, so the amount is a saving before costs.</p>
+<p class="note">Scores are judgments <span class="mark assumption">Assumption</span>: value 3 and above is high, complexity 3 and below is low. Monthly volume runs from 33 <span class="mark data">Data</span> to 250 <span class="mark testimony">Testimony</span>.</p>
 <p class="foot">Tandem: AI opportunity assessment</p><p class="page">4 / 6</p>
 </section>
 <section aria-label="Slide 5 of 6">
@@ -211,17 +221,18 @@ svg{width:100%;display:block}svg text{font-size:14px;fill:var(--muted)}
 <section aria-label="Slide 6 of 6">
 <h2>How we will know it worked, and what is still open</h2>
 <div class="kpis">
-<div><h3>Michal Levi’s time on the weekly report</h3><p class="change"><span><b>120</b> minutes a week<br>Today <span class="mark testimony">Testimony</span></span><em aria-label="to">→</em><span><b>30</b> minutes a week<br>Target <span class="mark assumption">Assumption</span></span></p></div>
-<div><h3>People who can get the report out</h3><p class="change"><span><b>1</b> person<br>Today <span class="mark testimony">Testimony</span></span><em aria-label="to">→</em><span><b>2</b> people<br>Target <span class="mark assumption">Assumption</span></span></p></div>
+<div><h3>Michal Levi’s time on the weekly report</h3><p class="change"><span><b>120</b> minutes a week<br>Today <span class="mark testimony">Testimony</span></span><em aria-label="to">→</em><span><b>30</b> minutes a week<br>Target <span class="mark assumption">Assumption</span></span></p><p class="why"><b>Why 30:</b> what remains is checking one table and two charts and editing 3–5 sentences. It saves 78 hours a year, or $11,700 at $150 an hour.</p></div>
+<div><h3>People who can get the report out</h3><p class="change"><span><b>1</b> person<br>Today <span class="mark testimony">Testimony</span></span><em aria-label="to">→</em><span><b>2</b> people<br>Target <span class="mark assumption">Assumption</span></span></p><p class="why"><b>Why 2:</b> with Omer Ben-David as stand-in, one absence no longer stops the report. Proven when he has sent one report without help.</p></div>
 </div>
 <table class="open">
-<thead><tr><th scope="col">Open question</th><th scope="col">Who can answer</th></tr></thead>
+<thead><tr><th scope="col">Open question</th><th scope="col">What it holds up</th><th scope="col">Who can answer</th></tr></thead>
 <tbody>
-<tr><td>Where does <code>customers.csv</code> come from?</td><td>Michal Levi</td></tr>
-<tr><td>How many requests arrive in a full month? Sources range from 33 <span class="mark data">Data</span> to over 250 <span class="mark testimony">Testimony</span></td><td>Michal Levi</td></tr>
-<tr><td>What are the build, maintenance and real hourly costs? <span class="mark no-data">No data</span></td><td>Yael Cohen</td></tr>
-<tr><td>How many requests lack details, and how often does a search fail? <span class="mark no-data">No data</span></td><td>Omer Ben-David, Noa Sharabi</td></tr>
-<tr><td>Three categories or four? Is Omer Ben-David the stand-in?</td><td>Michal Levi and Yael Cohen</td></tr>
+<tr><td>Where does <code>customers.csv</code> come from?</td><td>Every percentage taken from the file</td><td>Michal Levi</td></tr>
+<tr><td>How many requests arrive in a full month? Sources range from 33 <span class="mark data">Data</span> to over 250 <span class="mark testimony">Testimony</span></td><td>The ROI of B, C, E and F</td><td>Michal Levi</td></tr>
+<tr><td>What are the build, maintenance and real hourly costs? <span class="mark no-data">No data</span></td><td>The net ROI of every opportunity</td><td>Yael Cohen</td></tr>
+<tr><td>How many requests lack details, and how often does a search fail? <span class="mark no-data">No data</span></td><td>The start of B and C</td><td>Omer Ben-David, Noa Sharabi</td></tr>
+<tr><td>Are there three categories or four?</td><td>The start of D, suggested category</td><td>Michal Levi and Yael Cohen</td></tr>
+<tr><td>Is Omer Ben-David the stand-in?</td><td>The second KPI, 2 people</td><td>Michal Levi and Yael Cohen</td></tr>
 </tbody>
 </table>
 <div class="takeaways two">
