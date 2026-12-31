@@ -1,0 +1,8 @@
+# Course material: copy it from the lesson folder, never commit it.
+/brief.md
+/CLAUDE.md
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+__pycache__/

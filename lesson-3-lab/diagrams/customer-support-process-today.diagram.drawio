@@ -1,0 +1,191 @@
+<mxfile host="65bd71144e">
+    <diagram id="customer-support-process-today" name="Customer Support Process Today">
+        <mxGraphModel dx="1424" dy="543" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="980" background="#f2f2f3" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet-frame" parent="1" style="rounded=0;fillColor=none;strokeColor=#5980a6;strokeWidth=1;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="940" width="1380" x="20" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-mark-0" parent="1" style="text;html=1;align=center;verticalAlign=middle;connectable=0;fontSize=18;fontColor=#5980a6;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="+" vertex="1">
+                    <mxGeometry height="20" width="20" x="10" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-mark-1" parent="1" style="text;html=1;align=center;verticalAlign=middle;connectable=0;fontSize=18;fontColor=#5980a6;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="+" vertex="1">
+                    <mxGeometry height="20" width="20" x="1390" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-mark-2" parent="1" style="text;html=1;align=center;verticalAlign=middle;connectable=0;fontSize=18;fontColor=#5980a6;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="+" vertex="1">
+                    <mxGeometry height="20" width="20" x="10" y="950" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-mark-3" parent="1" style="text;html=1;align=center;verticalAlign=middle;connectable=0;fontSize=18;fontColor=#5980a6;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="+" vertex="1">
+                    <mxGeometry height="20" width="20" x="1390" y="950" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-kicker" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=11;fontStyle=1;fontColor=#416180;fontFamily=Barlow Condensed;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow%2BCondensed;" value="UML · ACTIVITY" vertex="1">
+                    <mxGeometry height="20" width="300" x="40" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=28;fontStyle=1;fontColor=#1d1f20;fontFamily=Barlow Condensed;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow%2BCondensed;" value="Customer Support Process Today" vertex="1">
+                    <mxGeometry height="40" width="700" x="40" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="lane-customer" parent="1" style="swimlane;horizontal=0;startSize=50;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#e9e9ea;swimlaneFillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=14;fontStyle=1;fontColor=#1d1f20;fontFamily=Barlow Condensed;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow%2BCondensed;" value="Customer" vertex="1">
+                    <mxGeometry height="160" width="1300" x="60" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="start" parent="lane-customer" style="ellipse;html=1;fillColor=#1d1f20;strokeColor=#1d1f20;" value="" vertex="1">
+                    <mxGeometry height="20" width="20" x="70" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="write" parent="lane-customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;Write a request&lt;/b&gt;&lt;br&gt;email, chat, web form or Telegram" vertex="1">
+                    <mxGeometry height="60" width="160" x="120" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="send" parent="lane-customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;Send the missing details&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="60" width="160" x="540" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="solved" parent="lane-customer" style="rhombus;rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="Problem&lt;br&gt;solved?" vertex="1">
+                    <mxGeometry height="100" width="120" x="1040" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="end" parent="lane-customer" style="ellipse;shape=endState;html=1;fillColor=#1d1f20;strokeColor=#1d1f20;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="1230" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="e20" edge="1" parent="lane-customer" source="solved" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="write" value="no: about one in ten comes back (A7)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1100" y="20"/>
+                            <mxPoint x="200" y="20"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="lane-platform" parent="1" style="swimlane;horizontal=0;startSize=50;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#e9e9ea;swimlaneFillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=14;fontStyle=1;fontColor=#1d1f20;fontFamily=Barlow Condensed;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow%2BCondensed;" value="Support platform" vertex="1">
+                    <mxGeometry height="120" width="1300" x="60" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="receive" parent="lane-platform" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;1. Receive&lt;/b&gt;&lt;br&gt;confirm with an automatic message (A5)" vertex="1">
+                    <mxGeometry height="60" width="160" x="120" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-customer" parent="lane-platform" style="shape=collate;html=1;fillColor=#416180;strokeColor=#416180;strokeWidth=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="20" x="610" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-customer-t" parent="lane-platform" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=11;fontStyle=0;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;font color=&quot;#416180&quot;&gt;&lt;b&gt;WAIT&lt;/b&gt;&lt;/font&gt; for the customer&lt;br&gt;how long: NO DATA" vertex="1">
+                    <mxGeometry height="50" width="130" x="640" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="lane-agent" parent="1" style="swimlane;horizontal=0;startSize=50;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#e9e9ea;swimlaneFillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=14;fontStyle=1;fontColor=#1d1f20;fontFamily=Barlow Condensed;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow%2BCondensed;" value="Support agent" vertex="1">
+                    <mxGeometry height="350" width="1300" x="60" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-queue" parent="lane-agent" style="shape=collate;html=1;fillColor=#416180;strokeColor=#416180;strokeWidth=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="20" x="190" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-queue-t" parent="lane-agent" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=11;fontStyle=0;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;font color=&quot;#416180&quot;&gt;&lt;b&gt;WAIT&lt;/b&gt;&lt;/font&gt; in the queue&lt;br&gt;about 150 at nine in the morning (A5)" vertex="1">
+                    <mxGeometry height="50" width="140" x="220" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="sort" parent="lane-agent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;2. Sort&lt;/b&gt;&lt;br&gt;topic and urgency, no shared rule (A6)" vertex="1">
+                    <mxGeometry height="60" width="160" x="120" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="search" parent="lane-agent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;3. Search&lt;/b&gt;&lt;br&gt;help center, wiki, billing system, old requests (A9)" vertex="1">
+                    <mxGeometry height="80" width="160" x="330" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-chat" parent="lane-agent" style="shape=collate;html=1;fillColor=#416180;strokeColor=#416180;strokeWidth=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="20" x="400" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-chat-t" parent="lane-agent" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=11;fontStyle=0;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;font color=&quot;#416180&quot;&gt;&lt;b&gt;WAIT&lt;/b&gt;&lt;/font&gt; in team chat&lt;br&gt;if nothing is found (A9)" vertex="1">
+                    <mxGeometry height="60" width="110" x="430" y="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="enough" parent="lane-agent" style="rhombus;rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="Enough&lt;br&gt;to answer?" vertex="1">
+                    <mxGeometry height="100" width="120" x="560" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="ask" parent="lane-agent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;4. Ask the customer&lt;/b&gt;&lt;br&gt;for example, the account (A11)" vertex="1">
+                    <mxGeometry height="60" width="160" x="540" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="pass" parent="lane-agent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;5. Pass to a specialist&lt;/b&gt;&lt;br&gt;often without what was tried (A12)" vertex="1">
+                    <mxGeometry height="60" width="160" x="540" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="reply" parent="lane-agent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;6. Write the reply&lt;/b&gt;&lt;br&gt;often from the beginning (A10)" vertex="1">
+                    <mxGeometry height="60" width="160" x="780" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="close" parent="lane-agent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;7. Update and close&lt;/b&gt;&lt;br&gt;the record (A8)" vertex="1">
+                    <mxGeometry height="60" width="160" x="1020" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="lane-specialist" parent="1" style="swimlane;horizontal=0;startSize=50;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#e9e9ea;swimlaneFillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=14;fontStyle=1;fontColor=#1d1f20;fontFamily=Barlow Condensed;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow%2BCondensed;" value="Specialist" vertex="1">
+                    <mxGeometry height="140" width="1300" x="60" y="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-specialist" parent="lane-specialist" style="shape=collate;html=1;fillColor=#416180;strokeColor=#416180;strokeWidth=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="20" x="610" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="wait-specialist-t" parent="lane-specialist" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=11;fontStyle=0;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;font color=&quot;#416180&quot;&gt;&lt;b&gt;WAIT&lt;/b&gt;&lt;/font&gt; for a specialist&lt;br&gt;about a day (A13)" vertex="1">
+                    <mxGeometry height="50" width="120" x="480" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="investigate" parent="lane-specialist" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f3;strokeColor=#5980a6;strokeWidth=1;fontSize=12;fontColor=#1d1f20;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="&lt;b&gt;Start again and decide&lt;/b&gt;&lt;br&gt;six specialists, product problems come first (A12, A13)" vertex="1">
+                    <mxGeometry height="70" width="180" x="770" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-status" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=11;fontStyle=0;fontColor=#5d5d60;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="Status: APPROVED · customer-support-process-today.diagram.drawio · 2026-12-30" vertex="1">
+                    <mxGeometry height="20" width="460" x="40" y="930" as="geometry"/>
+                </mxCell>
+                <mxCell id="sheet-legend" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=11;fontStyle=0;fontColor=#5d5d60;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;" value="The request waits &amp;nbsp;·&amp;nbsp; Dashed line: only when nothing is found &amp;nbsp;·&amp;nbsp; A5 to A13: interview answers (testimony, simulated)" vertex="1">
+                    <mxGeometry height="30" width="590" x="770" y="890" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-wait" parent="1" style="shape=collate;html=1;fillColor=#416180;strokeColor=#416180;strokeWidth=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="20" x="740" y="890" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="write" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="receive" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="receive" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="wait-queue" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="wait-queue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sort" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="sort" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="search" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="enough" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d1f20;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;dashed=1;dashPattern=6 4;startArrow=open;startFill=0;startSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="wait-chat" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="enough" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ask" value="details missing">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="50" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="ask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="wait-customer" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="wait-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="send" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="send" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="search" value="details arrive">
+                    <mxGeometry relative="1" x="-0.7" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="470" y="200"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="enough" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pass" value="cannot find or decide">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="65" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e13" edge="1" parent="1" source="pass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="wait-specialist" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e14" edge="1" parent="1" source="wait-specialist" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="investigate" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e15" edge="1" parent="1" source="investigate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="reply" value="answer or decision">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e16" edge="1" parent="1" source="enough" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="reply" value="yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e17" edge="1" parent="1" source="reply" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="close" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e18" edge="1" parent="1" source="close" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="solved" value="request closed">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e19" edge="1" parent="1" source="solved" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5980a6;strokeWidth=1.5;endArrow=open;endFill=0;endSize=8;fontSize=11;fontColor=#1d1f20;labelBackgroundColor=#f2f2f3;fontFamily=Barlow;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DBarlow;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="end" value="yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
